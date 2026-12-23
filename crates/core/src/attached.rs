@@ -8,7 +8,7 @@ pub enum Drop {
 
 const NOT_AFTER_ARTICLE: [&str; 6] = ["له", "ذي", "تي", "لي", "ان", "ذين"];
 
-const OWN_LETTER: [&str; 58] = [
+const OWN_LETTER: [&str; 60] = [
     "وسايل",
     "وحدها",
     "وحدهم",
@@ -52,6 +52,8 @@ const OWN_LETTER: [&str; 58] = [
     "لطيفه",
     "ليالي",
     "لسانه",
+    "لبنان",
+    "لبناني",
     "كاملا",
     "كامله",
     "كتابه",
@@ -70,6 +72,16 @@ const OWN_LETTER: [&str; 58] = [
 ];
 
 const SHORTEST_AFTER_LETTER: usize = 4;
+
+const SHORT_WORDS: [&str; 116] = [
+    "مصر", "قطر", "غزه", "دبي", "لغه", "عام", "عمل", "اسم", "شرح", "نشر", "عرض", "فتح", "طرق", "قسم", "دور", "صحه", "قوه", "وسط", "دول",
+    "سنه", "يوم", "شهر", "نصف", "راس", "ملف", "حزب", "صوت", "نظم", "مقر", "سجن", "طرح", "دفع", "علم", "امن", "حكم", "طلب", "حرب", "ادب",
+    "سعر", "امر", "مدن", "نسخ", "شعب", "رسم", "حفظ", "بيت", "وجه", "فصل", "حذف", "فضل", "شيخ", "رفض", "دين", "ضعف", "جيش", "عرب", "قصه",
+    "عضو", "سفر", "نوع", "سوق", "شخص", "حدث", "حفل", "حجم", "طول", "حلم", "قصر", "فرق", "شكر", "روح", "ورق", "فرح", "طفل", "بنك", "نقل",
+    "ربط", "دعم", "جمع", "هدف", "منع", "عدد", "رفع", "فوز", "لقب", "كسر", "كاس", "قتل", "خير", "خلق", "كتب", "صور", "خبر", "نقد", "شعر",
+    "بحث", "درس", "قلب", "موت", "بحر", "نهر", "جبل", "ارض", "بلد", "ملك", "عهد", "عصر", "وقت", "زمن", "وطن", "حزن", "نور", "نار", "لعب",
+    "جزء", "شكل",
+];
 
 fn after_article<'a>(word: &'a str, letters: &[char]) -> Vec<&'a str> {
     let joined = word
@@ -100,7 +112,7 @@ fn after_letter<'a>(word: &'a str, letters: &[char]) -> Option<&'a str> {
     if OWN_LETTER.contains(&word) || !word.starts_with(letters) {
         return None;
     }
-    word.strip_prefix(letters).filter(|r| r.chars().count() >= SHORTEST_AFTER_LETTER)
+    word.strip_prefix(letters).filter(|r| r.chars().count() >= SHORTEST_AFTER_LETTER || SHORT_WORDS.contains(r))
 }
 
 pub fn attached<'a>(word: &'a str, source: &str, drop: Drop) -> Vec<&'a str> {
