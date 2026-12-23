@@ -108,6 +108,16 @@ pnpm build
 
 لا تشمل الإضافة الأمر `:s/كلمة/` المكتوب مباشرة، فابحث أولا ثم استعمل `:%s//`.
 
+ومع [Telescope](https://github.com/nvim-telescope/telescope.nvim) يبحث `:Telescope yusr` في ملفات المشروع كلها. يحتاج إلى الأمر `yusr` المذكور في أول الصفحة، وإلى Neovim 0.11 أو أحدث. ولربطه بمفتاح:
+
+</div>
+
+```lua
+vim.keymap.set("n", "<leader>/", "<cmd>Telescope yusr<cr>")
+```
+
+<div dir="rtl">
+
 ## ما يعده يُسر متساويا
 
 1. الحروف مع التشكيل أو التطويل وبدونهما.
@@ -137,7 +147,7 @@ In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "ل�
 
 **Browser:** an extension for Chrome and Firefox adds a small find bar, opened with its button or Alt+Shift+F. It sees a page only when opened there, keeps nothing and sends nothing. It is not in the stores yet: run `pnpm install && pnpm build` in `extension` (this needs the `wasm32-unknown-unknown` Rust target), then load `extension/dist` as an unpacked or temporary extension. It does not search frames, PDF files or text fields.
 
-**Neovim:** `{ "saeeedhany/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`.
+**Neovim:** `{ "saeeedhany/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`. With Telescope, `:Telescope yusr` searches the whole project. It needs the `yusr` command above and Neovim 0.11 or newer.
 
 **Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
 
