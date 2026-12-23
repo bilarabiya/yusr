@@ -90,6 +90,24 @@ pnpm build
 
 لا تبحث الإضافة في الإطارات داخل الصفحة ولا ملفات PDF ولا حقول الكتابة.
 
+## البحث في Neovim
+
+ابحث بـ `/` أو `?` كعادتك، فيجد `احمد` كلمة «أَحْمَد». وتعمل `n` و `N` والتلوين و `:%s//` كما هي، ولا يتغير البحث باللاتينية. لا تحتاج الإضافة إلى بناء شيء. مع lazy.nvim:
+
+</div>
+
+```lua
+{ "saeeedhany/yusr", lazy = false }
+```
+
+<div dir="rtl">
+
+`:Yusr strict` للمطابقة الدقيقة، و `:Yusr off` لإيقافها، و `:Yusr forgiving` للعودة.
+
+تطفئ الإضافة الخيار `arabicshape`، لأن Neovim يخلط معه بين «سلام» و«سلم» في البحث. فإن كانت طرفيتك لا تصل الحروف العربية بنفسها فستظهر منفصلة.
+
+لا تشمل الإضافة الأمر `:s/كلمة/` المكتوب مباشرة، فابحث أولا ثم استعمل `:%s//`.
+
 ## ما يعده يُسر متساويا
 
 1. الحروف مع التشكيل أو التطويل وبدونهما.
@@ -118,6 +136,8 @@ Search that finds Arabic however it was written: `احمد` finds "أَحْمَ�
 In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "للمكتبة", and the other way round. Letters that belong to the word stay: `طاقة` does not find "بطاقة". Strict mode separates nothing.
 
 **Browser:** an extension for Chrome and Firefox adds a small find bar, opened with its button or Alt+Shift+F. It sees a page only when opened there, keeps nothing and sends nothing. It is not in the stores yet: run `pnpm install && pnpm build` in `extension` (this needs the `wasm32-unknown-unknown` Rust target), then load `extension/dist` as an unpacked or temporary extension. It does not search frames, PDF files or text fields.
+
+**Neovim:** `{ "saeeedhany/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`.
 
 **Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
 
