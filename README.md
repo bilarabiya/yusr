@@ -17,7 +17,7 @@
 
 </div>
 
-<p align="center"><img alt="البحث عن احمد يجد أحمد بكل صور كتابتها" src="images/terminal.png"></p>
+<p align="center"><img alt="البحث عن احمد يجد أحمد بكل صور كتابتها" src="images/demo.gif"></p>
 
 <div dir="rtl">
 
