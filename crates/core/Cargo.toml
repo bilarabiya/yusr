@@ -1,0 +1,13 @@
+[package]
+name = "yusr-core"
+description = "Arabic matching rules shared by every Yusr port"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+nass = "=0.4.1"
+unicode-normalization = "0.1"
+
+[dev-dependencies]
+proptest = "1"
