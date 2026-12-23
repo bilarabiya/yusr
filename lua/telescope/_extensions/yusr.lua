@@ -108,9 +108,43 @@ local function search(opts)
     :find()
 end
 
+local function files(opts)
+  opts = opts or {}
+  local yusr = require("yusr")
+  local mode = opts.mode or yusr.mode
+  local fold = mode == "off" and function(text)
+    return text
+  end or function(text)
+    return yusr.fold(text, mode)
+  end
+  local sorter = opts.sorter or config.file_sorter(opts)
+  local score, highlight = sorter.scoring_function, sorter.highlighter
+  sorter.scoring_function = function(self, prompt, line, ...)
+    return score(self, (fold(prompt)), (fold(line)), ...)
+  end
+  sorter.highlighter = highlight
+    and function(self, prompt, line)
+      local plain, from, to = fold(line)
+      local places = highlight(self, (fold(prompt)), plain)
+      if not from or not places then
+        return places
+      end
+      local out = {}
+      for _, place in ipairs(places) do
+        local start = type(place) == "table" and place.start or place
+        local finish = type(place) == "table" and place.finish or place
+        if from[start] and to[finish] then
+          out[#out + 1] = { start = from[start], finish = to[finish], highlight = type(place) == "table" and place.highlight or nil }
+        end
+      end
+      return out
+    end
+  require("telescope.builtin").find_files(vim.tbl_extend("keep", { sorter = sorter }, opts))
+end
+
 return require("telescope").register_extension({
   setup = function(options)
     settings = vim.tbl_extend("force", settings, options or {})
   end,
-  exports = { yusr = search },
+  exports = { yusr = search, files = files },
 })

@@ -124,3 +124,28 @@ fn agrees_with_grep_on_plain_english() {
         assert_eq!(p.run(&["-w", word, "a.txt"]), answer(g), "{word}");
     }
 }
+
+#[test]
+fn searches_names() {
+    let p = Place::new("names");
+    p.put("تقرير أحمد.pdf", "x").put("صور/أَحْمَد_1.png", "x").put("b.txt", "احمد").put(".احمد", "x").put("Notes 2004.md", "");
+    let both = "تقرير أحمد.pdf\nصور/أَحْمَد_1.png\n";
+    assert_eq!(p.run(&["--names", "احمد"]), (0, both.into()));
+    assert_eq!(p.run(&["-n", "احمد تقرير"]), (0, "تقرير أحمد.pdf\n".into()));
+    assert_eq!(p.run(&["-n", "احمد .pdf"]), (0, "تقرير أحمد.pdf\n".into()));
+    assert_eq!(p.run(&["-n", "notes ٢٠٠٤"]), (0, "Notes 2004.md\n".into()));
+    assert_eq!(p.run(&["-ns", "احمد"]), (1, String::new()));
+    assert_eq!(p.run(&["-nc", "احمد"]), (0, "2\n".into()));
+    assert_eq!(p.run(&["-nac", "احمد"]), (0, "3\n".into()));
+    assert_eq!(p.run(&["-nc", ""]), (0, "4\n".into()));
+    assert_eq!(p.run(&["-n", "صور", "صور"]), (1, String::new()));
+    assert_eq!(p.run(&["-n", "احمد", "صور/"]), (0, "صور/أَحْمَد_1.png\n".into()));
+    assert_eq!(p.run(&["-n", "احمد", "صور/أَحْمَد_1.png"]), (0, "صور/أَحْمَد_1.png\n".into()));
+    assert_eq!(p.run(&["-n", "احمد", "missing"]).0, 2);
+    let (_, out) = p.run(&["-n", "--json", "حمد احم", "صور"]);
+    let row: serde_json::Value = serde_json::from_str(&out).unwrap();
+    let m = &row["matches"];
+    assert_eq!(m.as_array().unwrap().len(), 1);
+    let place = m[0]["start"].as_u64().unwrap() as usize..m[0]["end"].as_u64().unwrap() as usize;
+    assert_eq!(&row["path"].as_str().unwrap()[place], "أَحْمَد");
+}

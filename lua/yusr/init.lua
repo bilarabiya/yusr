@@ -148,6 +148,36 @@ function M.pattern(typed, mode)
   return table.concat(out)
 end
 
+function M.fold(text, mode)
+  if not text:find("[\216-\239]") then
+    return text
+  end
+  local t = prepare(mode or M.mode)
+  local out, from, to, at = {}, {}, {}, 1
+  for c in chars(text) do
+    local stop = at + #c - 1
+    if t.dropped[c] then
+      if #to > 0 then
+        for i = #to, 1, -1 do
+          if to[i] ~= at - 1 then
+            break
+          end
+          to[i] = stop
+        end
+      end
+    else
+      local plain = t.plain[c] or c
+      out[#out + 1] = plain
+      for _ = 1, #plain do
+        from[#from + 1] = at
+        to[#to + 1] = stop
+      end
+    end
+    at = stop + 1
+  end
+  return table.concat(out), from, to
+end
+
 local typed, shown, last
 
 local function searching()

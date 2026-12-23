@@ -87,6 +87,50 @@ found, buffer = ask("  ", {})
 same(found, {}, "nothing typed")
 close(buffer)
 
+local function pick(words, opts)
+  require("telescope").extensions.yusr.files(opts or {})
+  vim.wait(2000, function()
+    return vim.bo.filetype == "TelescopePrompt"
+  end)
+  local prompt = vim.api.nvim_get_current_buf()
+  local picker = state.get_current_picker(prompt)
+  picker:set_prompt(words)
+  vim.wait(500)
+  local names = {}
+  for entry in picker.manager:iter() do
+    names[#names + 1] = entry[1]:gsub("^%./", "")
+  end
+  table.sort(names)
+  local marks = {}
+  local lines = vim.api.nvim_buf_get_lines(picker.results_bufnr, 0, -1, false)
+  for _, mark in ipairs(vim.api.nvim_buf_get_extmarks(picker.results_bufnr, -1, 0, -1, { details = true })) do
+    if mark[4].hl_group == "TelescopeMatching" then
+      marks[#marks + 1] = { mark[2], mark[3], mark[4].end_col }
+    end
+  end
+  table.sort(marks, function(a, b)
+    return a[1] < b[1] or a[1] == b[1] and a[2] < b[2]
+  end)
+  local text, at = "", nil
+  for _, mark in ipairs(marks) do
+    if mark[2] ~= at then
+      text = text .. lines[mark[1] + 1]:sub(mark[2] + 1, mark[3])
+    end
+    at = mark[2]
+  end
+  close(prompt)
+  return names, text
+end
+
+vim.fn.writefile({}, folder .. "/تقرير أَحْمَد.pdf")
+vim.fn.writefile({}, folder .. "/keymaps.lua")
+local names, lit = pick("تقرير احمد")
+same(names, { "تقرير أَحْمَد.pdf" }, "finds the file name")
+same(lit, "تقرير أَحْمَد", "lights the letters with their marks")
+same(pick("تقرير احمد", { mode = "strict" }), {}, "strict names")
+same(pick("kymps"), { "keymaps.lua" }, "Latin stays fuzzy")
+same(#pick(""), 4, "all files at first")
+
 vim.fn.delete(folder, "rf")
 print(failed == 0 and "telescope: all good" or failed .. " failed")
 os.exit(failed == 0 and 0 or 1)

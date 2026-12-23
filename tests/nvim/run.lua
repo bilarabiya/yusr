@@ -46,6 +46,17 @@ for _, case in ipairs({
 }) do
   same(finds(case[1], case[2]), case[3], case[2])
 end
+for line in io.lines("tests/words/pairs.tsv") do
+  local kind, text, words = unpack(vim.split(line, "\t"))
+  if text:find("[\216-\219]") and words:find("[\216-\219]") then
+    same(yusr.fold(text, "forgiving") == yusr.fold(words, "forgiving"), kind ~= "neither", line .. " fold")
+    same(yusr.fold(text, "strict") == yusr.fold(words, "strict"), kind == "both", line .. " strict fold")
+  end
+end
+local folded, from, to = yusr.fold("a أَح.md", "forgiving")
+same(folded, "a اح.md", "folded")
+same({ from[3], to[4], from[5], to[6], from[7] }, { 3, 6, 7, 8, 9 }, "places in the original")
+same(yusr.fold("plain.txt"), "plain.txt", "Latin is not touched")
 same(yusr.pattern("hello \\d\\{2}"), "hello \\d\\{2}", "Latin is left alone")
 same(yusr.pattern(""), "", "nothing typed")
 

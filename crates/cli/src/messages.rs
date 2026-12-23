@@ -20,6 +20,7 @@ const ARABIC: Messages = Messages {
   -s, --strict    طابق الحروف كما هي، وتجاهل التشكيل والتطويل فقط
   -c, --count     اعرض عدد السطور المطابقة في كل ملف
   -l, --files     اعرض أسماء الملفات فقط
+  -n, --names     ابحث في أسماء الملفات لا في محتواها، بأي ترتيب للكلمات
   -a, --all       ابحث أيضا في الملفات المخفية وما يستثنيه .gitignore
       --json      اكتب كل نتيجة في سطر JSON
       --no-color  بلا ألوان
@@ -44,6 +45,7 @@ Options:
   -s, --strict    letters must match, only diacritics and tatweel are ignored
   -c, --count     show how many lines match in each file
   -l, --files     show file names only
+  -n, --names     search file names instead of what is inside, words in any order
   -a, --all       include hidden files and those listed in .gitignore
       --json      write each result as a line of JSON
       --no-color  no colours

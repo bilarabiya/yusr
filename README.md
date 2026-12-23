@@ -28,8 +28,9 @@ notes/a.txt:3:ذهب أَحْمَد إلى المكتبة
 1. `--word` الكلمة كاملة فقط.
 2. `--strict` طابق الحروف كما هي، وتجاهل التشكيل والتطويل وشكل الأرقام فقط.
 3. `--count` عدد السطور في كل ملف، و `--files` أسماء الملفات فقط.
-4. `--json` نتيجة في كل سطر، للبرامج الأخرى.
-5. `--all` ابحث أيضا في الملفات المخفية وما يستثنيه `.gitignore`.
+4. `--names` ابحث في أسماء الملفات لا في محتواها: يجد `yusr --names "احمد تقرير"` الملف `تقرير أحمد.pdf`.
+5. `--json` نتيجة في كل سطر، للبرامج الأخرى.
+6. `--all` ابحث أيضا في الملفات المخفية وما يستثنيه `.gitignore`.
 
 ## البحث في SQLite
 
@@ -108,12 +109,13 @@ pnpm build
 
 لا تشمل الإضافة الأمر `:s/كلمة/` المكتوب مباشرة، فابحث أولا ثم استعمل `:%s//`.
 
-ومع [Telescope](https://github.com/nvim-telescope/telescope.nvim) يبحث `:Telescope yusr` في ملفات المشروع كلها. يحتاج إلى الأمر `yusr` المذكور في أول الصفحة، وإلى Neovim 0.11 أو أحدث. ولربطه بمفتاح:
+ومع [Telescope](https://github.com/nvim-telescope/telescope.nvim) يبحث `:Telescope yusr` في ملفات المشروع كلها. يحتاج إلى الأمر `yusr` المذكور في أول الصفحة، وإلى Neovim 0.11 أو أحدث. ويفتح `:Telescope yusr files` الملفات بأسمائها، مثل `find_files` لكنه يجد `تقرير أحمد.pdf` إن كتبت `تقرير احمد`، ولا يحتاج إلى الأمر `yusr`. ولربطهما بمفتاحين:
 
 </div>
 
 ```lua
 vim.keymap.set("n", "<leader>/", "<cmd>Telescope yusr<cr>")
+vim.keymap.set("n", "<C-p>", "<cmd>Telescope yusr files<cr>")
 ```
 
 <div dir="rtl">
@@ -139,7 +141,7 @@ vim.keymap.set("n", "<leader>/", "<cmd>Telescope yusr<cr>")
 
 Search that finds Arabic however it was written: `احمد` finds "أَحْمَد", `المكتبه` finds "المكتبة", and `2004` finds "٢٠٠٤". Yusr never changes your text. It is new, and tested only on Linux.
 
-**Terminal:** `cargo install --git https://github.com/saeeedhany/yusr yusr`, then `yusr احمد notes/`. See `yusr --help` for the options.
+**Terminal:** `cargo install --git https://github.com/saeeedhany/yusr yusr`, then `yusr احمد notes/`. `yusr --names احمد` searches file names instead. See `yusr --help` for the options.
 
 **SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
 
@@ -147,7 +149,7 @@ In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "ل�
 
 **Browser:** an extension for Chrome and Firefox adds a small find bar, opened with its button or Alt+Shift+F. It sees a page only when opened there, keeps nothing and sends nothing. It is not in the stores yet: run `pnpm install && pnpm build` in `extension` (this needs the `wasm32-unknown-unknown` Rust target), then load `extension/dist` as an unpacked or temporary extension. It does not search frames, PDF files or text fields.
 
-**Neovim:** `{ "saeeedhany/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`. With Telescope, `:Telescope yusr` searches the whole project. It needs the `yusr` command above and Neovim 0.11 or newer.
+**Neovim:** `{ "saeeedhany/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`. With Telescope, `:Telescope yusr` searches the whole project. It needs the `yusr` command above and Neovim 0.11 or newer. `:Telescope yusr files` is `find_files` with the same rules for names, and does not need the command.
 
 **Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
 
