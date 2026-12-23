@@ -1,6 +1,6 @@
 # Yusr (يُسر), first version
 
-Status: waiting for approval. Nothing is built yet.
+Status: approved and built on 2026-12-23.
 
 ## Why
 

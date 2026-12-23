@@ -12,3 +12,6 @@ crate-type = ["cdylib"]
 [dependencies]
 yusr-core = { path = "../core" }
 libsqlite3-sys = { version = "0.41", features = ["loadable_extension"] }
+
+[lints.clippy]
+missing_safety_doc = "allow"

@@ -1,0 +1,94 @@
+<div dir="rtl">
+
+# يُسر
+
+بحث يجد الكلمة العربية كيفما كتبت. ابحث عن `احمد` فيجد «أَحْمَد»، وعن `المكتبه` فيجد «المكتبة»، وعن `2004` فيجد «٢٠٠٤».
+
+لا يغير يُسر نصوصك أبدا، بل يقرؤها ويعرضها كما كتبت.
+
+المشروع في بدايته، وقد جرب على لينكس فقط.
+
+## البحث في سطر الأوامر
+
+</div>
+
+```sh
+cargo install --path crates/cli
+yusr احمد notes/
+```
+
+```
+notes/a.txt:3:ذهب أَحْمَد إلى المكتبة
+```
+
+<div dir="rtl">
+
+يبحث في المجلد الحالي إن لم تذكر مكانا، ويقرأ ملفات UTF-8 و UTF-16 والملفات العربية القديمة بترميز Windows 1256.
+
+1. `--word` الكلمة كاملة فقط.
+2. `--strict` طابق الحروف كما هي، وتجاهل التشكيل والتطويل وشكل الأرقام فقط.
+3. `--count` عدد السطور في كل ملف، و `--files` أسماء الملفات فقط.
+4. `--json` نتيجة في كل سطر، للبرامج الأخرى.
+5. `--all` ابحث أيضا في الملفات المخفية وما يستثنيه `.gitignore`.
+
+## البحث في SQLite
+
+</div>
+
+```sh
+cargo build --release -p yusr-sqlite
+sqlite3 notes.db
+```
+
+```sql
+.load ./target/release/libyusr
+CREATE VIRTUAL TABLE notes USING fts5(body, tokenize = 'yusr');
+INSERT INTO notes VALUES ('ذهب أَحْمَد إلى المكتبة');
+SELECT highlight(notes, 0, '[', ']') FROM notes WHERE notes MATCH 'احمد';
+```
+
+<div dir="rtl">
+
+للمطابقة الدقيقة اكتب `tokenize = 'yusr strict'`. وللأعمدة العادية استعمل الدالة `yusr_normalize(text)` في المقارنة والفهارس.
+
+الجدول الموجود لا يتغير محلله، فأنشئ جدولا جديدا وانقل إليه النص:
+
+</div>
+
+```sql
+CREATE VIRTUAL TABLE notes_new USING fts5(body, tokenize = 'yusr');
+INSERT INTO notes_new (rowid, body) SELECT rowid, body FROM notes;
+```
+
+<div dir="rtl">
+
+حمل الإضافة في كل اتصال يستعمل الجدول، وإلا فلن يعرف SQLite المحلل.
+
+## ما يعده يُسر متساويا
+
+1. الحروف مع التشكيل أو التطويل وبدونهما.
+2. أ إ آ ا، و ة ه، و ى ي، و ؤ و، و ئ ي، وتهمل الهمزة المفردة ء.
+3. الأرقام ٠١٢ و 012.
+4. الحروف اللاتينية الكبيرة والصغيرة، و é مع e.
+5. علامات الترقيم والمسافات.
+
+لهذا قد يجمع البحث كلمتين مختلفتين مثل «على» و«علي». استعمل `--strict` حين يهمك الفرق.
+
+## حدود معروفة
+
+1. في SQLite تقارن الكلمات كاملة، فلا يجد `مكتبة` كلمة «المكتبة». أما الأمر `yusr` فيبحث داخل الكلمات.
+2. لا يبحث بالجذر أو الجمع، فلا يجد `كتاب` كلمة «كتب».
+
+</div>
+
+# Yusr
+
+Search that finds Arabic however it was written: `احمد` finds "أَحْمَد", `المكتبه` finds "المكتبة", and `2004` finds "٢٠٠٤". Yusr never changes your text. It is new, and tested only on Linux.
+
+**Terminal:** `cargo install --path crates/cli`, then `yusr احمد notes/`. See `yusr --help` for the options.
+
+**SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
+
+**Limits:** SQLite compares whole words, so `مكتبة` does not find "المكتبة" there. There is no matching by root or plural.
+
+Built on [nass](https://github.com/samt-qa/nass) for Arabic normalization. MIT license.

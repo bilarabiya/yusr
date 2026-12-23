@@ -61,10 +61,8 @@ impl<W: Write> Search<W> {
 
     fn line(&mut self, name: &str, number: usize, line: &str, places: &[Range<usize>]) -> io::Result<()> {
         if self.args.json {
-            let matches: Vec<_> = places
-                .iter()
-                .map(|r| serde_json::json!({ "start": r.start, "end": r.end, "text": &line[r.clone()] }))
-                .collect();
+            let matches: Vec<_> =
+                places.iter().map(|r| serde_json::json!({ "start": r.start, "end": r.end, "text": &line[r.clone()] })).collect();
             let row = serde_json::json!({ "path": name, "line": number, "text": line, "matches": matches });
             return writeln!(self.out, "{row}");
         }

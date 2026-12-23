@@ -4,11 +4,7 @@ use yusr_core::{fold, words, Mode, Query};
 const PAIRS: &str = include_str!("../../../tests/words/pairs.tsv");
 
 fn found(text: &str, needle: &str, mode: Mode, whole: bool) -> Vec<String> {
-    Query::new(needle, mode, whole)
-        .find(text)
-        .into_iter()
-        .map(|r| text[r].to_string())
-        .collect()
+    Query::new(needle, mode, whole).find(text).into_iter().map(|r| text[r].to_string()).collect()
 }
 
 fn listed(text: &str, mode: Mode) -> Vec<(String, String)> {
@@ -96,8 +92,8 @@ fn text() -> impl Strategy<Value = String> {
     let piece = prop_oneof![
         any::<char>().prop_map(|c| c.to_string()),
         prop::sample::select(vec![
-            "أ", "ا", "ة", "ه", "ى", "ي", "ء", "ؤ", "\u{64e}", "\u{651}", "\u{640}", "\u{200d}", "\u{200c}", "\u{654}",
-            "ﷺ", "ﻻ", "﷽", "٣", " ", "،", "é", "e\u{301}", "İ", "ß", "\n",
+            "أ", "ا", "ة", "ه", "ى", "ي", "ء", "ؤ", "\u{64e}", "\u{651}", "\u{640}", "\u{200d}", "\u{200c}", "\u{654}", "ﷺ", "ﻻ", "﷽", "٣",
+            " ", "،", "é", "e\u{301}", "İ", "ß", "\n",
         ])
         .prop_map(str::to_string),
     ];
