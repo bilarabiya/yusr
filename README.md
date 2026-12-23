@@ -1,14 +1,27 @@
+<div align="center" dir="rtl">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/header-dark.png">
+  <img alt="يُسر" width="420" src="images/header-light.png">
+</picture>
+
+### بحث يجد الكلمة العربية كيفما كتبت
+
+[الطرفية](#في-الطرفية) · [SQLite](#في-sqlite) · [المتصفح](#في-المتصفح) · [Neovim](#في-neovim)
+
+</div>
+
 <div dir="rtl">
 
-# يُسر
+اكتب `احمد` فتجد «أَحْمَد»، و `المكتبه` فتجد «المكتبة»، و `2004` فتجد «٢٠٠٤». لا يغير يُسر نصوصك أبدا، بل يقرؤها ويعرضها كما كتبت.
 
-بحث يجد الكلمة العربية كيفما كتبت. ابحث عن `احمد` فيجد «أَحْمَد»، وعن `المكتبه` فيجد «المكتبة»، وعن `2004` فيجد «٢٠٠٤».
+</div>
 
-لا يغير يُسر نصوصك أبدا، بل يقرؤها ويعرضها كما كتبت.
+<p align="center"><img alt="البحث عن احمد يجد أحمد بكل صور كتابتها" src="images/search.png"></p>
 
-المشروع في بدايته، وقد جرب على لينكس فقط.
+<div dir="rtl">
 
-## البحث في سطر الأوامر
+## في الطرفية
 
 </div>
 
@@ -17,22 +30,18 @@ cargo install --git https://github.com/bilarabiya/yusr yusr
 yusr احمد notes/
 ```
 
-```
-notes/a.txt:3:ذهب أَحْمَد إلى المكتبة
-```
-
 <div dir="rtl">
 
 يبحث في المجلد الحالي إن لم تذكر مكانا، ويقرأ ملفات UTF-8 و UTF-16 والملفات العربية القديمة بترميز Windows 1256.
 
-1. `--word` الكلمة كاملة فقط.
-2. `--strict` طابق الحروف كما هي، وتجاهل التشكيل والتطويل وشكل الأرقام فقط.
-3. `--count` عدد السطور في كل ملف، و `--files` أسماء الملفات فقط.
-4. `--names` ابحث في أسماء الملفات لا في محتواها: يجد `yusr --names "احمد تقرير"` الملف `تقرير أحمد.pdf`.
-5. `--json` نتيجة في كل سطر، للبرامج الأخرى.
-6. `--all` ابحث أيضا في الملفات المخفية وما يستثنيه `.gitignore`.
+1. <code dir="ltr">--word</code> الكلمة كاملة فقط.
+2. <code dir="ltr">--strict</code> طابق الحروف كما هي، وتجاهل التشكيل والتطويل وشكل الأرقام فقط.
+3. <code dir="ltr">--count</code> عدد السطور في كل ملف، و <code dir="ltr">--files</code> أسماء الملفات فقط.
+4. <code dir="ltr">--names</code> ابحث في أسماء الملفات لا في محتواها: يجد <code dir="ltr">yusr --names "احمد تقرير"</code> الملف <code dir="ltr">تقرير أحمد.pdf</code>.
+5. <code dir="ltr">--json</code> نتيجة في كل سطر، للبرامج الأخرى.
+6. <code dir="ltr">--all</code> ابحث أيضا في الملفات المخفية وما يستثنيه <code dir="ltr">.gitignore</code>.
 
-## البحث في SQLite
+## في SQLite
 
 </div>
 
@@ -52,7 +61,7 @@ SELECT highlight(notes, 0, '[', ']') FROM notes WHERE notes MATCH 'احمد';
 
 <div dir="rtl">
 
-للمطابقة الدقيقة اكتب `tokenize = 'yusr strict'`. وللأعمدة العادية استعمل الدالة `yusr_normalize(text)` في المقارنة والفهارس.
+للمطابقة الدقيقة اكتب <code dir="ltr">tokenize = 'yusr strict'</code>. وللأعمدة العادية استعمل الدالة <code dir="ltr">yusr_normalize(text)</code> في المقارنة والفهارس.
 
 الجدول الموجود لا يتغير محلله، فأنشئ جدولا جديدا وانقل إليه النص:
 
@@ -71,9 +80,9 @@ INSERT INTO notes_new (rowid, body) SELECT rowid, body FROM notes;
 
 حمل الإضافة في كل اتصال يستعمل الجدول، وإلا فلن يعرف SQLite المحلل.
 
-## البحث في صفحات المتصفح
+## في المتصفح
 
-إضافة لكروم وفايرفوكس تفتح شريط بحث صغيرا في الصفحة، بزرها أو بالاختصار Alt+Shift+F. لا ترى الإضافة صفحة إلا حين تفتح الشريط فيها، ولا تحفظ شيئا ولا ترسل شيئا.
+إضافة لكروم وفايرفوكس تفتح شريط بحث صغيرا في الصفحة، بزرها أو بالاختصار `Alt+Shift+F`. لا ترى الإضافة صفحة إلا حين تفتح الشريط فيها، ولا تحفظ شيئا ولا ترسل شيئا.
 
 لم تنشر في متاجر الإضافات بعد. لبنائها تحتاج Node و pnpm وهدف `wasm32-unknown-unknown` للغة Rust:
 
@@ -91,9 +100,9 @@ pnpm build
 
 لا تبحث الإضافة في الإطارات داخل الصفحة ولا ملفات PDF ولا حقول الكتابة.
 
-## البحث في Neovim
+## في Neovim
 
-ابحث بـ `/` أو `?` كعادتك، فيجد `احمد` كلمة «أَحْمَد». وتعمل `n` و `N` والتلوين و `:%s//` كما هي، ولا يتغير البحث باللاتينية. لا تحتاج الإضافة إلى بناء شيء. مع lazy.nvim:
+ابحث بـ `/` أو `?` كعادتك، فيجد `احمد` كلمة «أَحْمَد». وتعمل `n` و `N` والتلوين و <code dir="ltr">:%s//</code> كما هي، ولا يتغير البحث باللاتينية. لا تحتاج الإضافة إلى بناء شيء. مع lazy.nvim:
 
 </div>
 
@@ -103,13 +112,13 @@ pnpm build
 
 <div dir="rtl">
 
-`:Yusr strict` للمطابقة الدقيقة، و `:Yusr off` لإيقافها، و `:Yusr forgiving` للعودة.
+<code dir="ltr">:Yusr strict</code> للمطابقة الدقيقة، و <code dir="ltr">:Yusr off</code> لإيقافها، و <code dir="ltr">:Yusr forgiving</code> للعودة.
 
 تطفئ الإضافة الخيار `arabicshape`، لأن Neovim يخلط معه بين «سلام» و«سلم» في البحث. فإن كانت طرفيتك لا تصل الحروف العربية بنفسها فستظهر منفصلة.
 
-لا تشمل الإضافة الأمر `:s/كلمة/` المكتوب مباشرة، فابحث أولا ثم استعمل `:%s//`.
+لا تشمل الإضافة الأمر <code dir="ltr">:s/كلمة/</code> المكتوب مباشرة، فابحث أولا ثم استعمل <code dir="ltr">:%s//</code>.
 
-ومع [Telescope](https://github.com/nvim-telescope/telescope.nvim) يبحث `:Telescope yusr` في ملفات المشروع كلها. يحتاج إلى الأمر `yusr` المذكور في أول الصفحة، وإلى Neovim 0.11 أو أحدث. ويفتح `:Telescope yusr files` الملفات بأسمائها، مثل `find_files` لكنه يجد `تقرير أحمد.pdf` إن كتبت `تقرير احمد`، ولا يحتاج إلى الأمر `yusr`. ولربطهما بمفتاحين:
+ومع [Telescope](https://github.com/nvim-telescope/telescope.nvim) يبحث <code dir="ltr">:Telescope yusr</code> في ملفات المشروع كلها. يحتاج إلى الأمر `yusr` المذكور أعلاه، وإلى Neovim 0.11 أو أحدث. ويفتح <code dir="ltr">:Telescope yusr files</code> الملفات بأسمائها، مثل `find_files` لكنه يجد <code dir="ltr">تقرير أحمد.pdf</code> إن كتبت `تقرير احمد`، ولا يحتاج إلى الأمر `yusr`. ولربطهما بمفتاحين:
 
 </div>
 
@@ -128,29 +137,22 @@ vim.keymap.set("n", "<C-p>", "<cmd>Telescope yusr files<cr>")
 4. الحروف اللاتينية الكبيرة والصغيرة، و é مع e.
 5. علامات الترقيم والمسافات.
 
-لهذا قد يجمع البحث كلمتين مختلفتين مثل «على» و«علي». استعمل `--strict` حين يهمك الفرق.
+لهذا قد يجمع البحث كلمتين مختلفتين مثل «على» و«علي». استعمل <code dir="ltr">--strict</code> حين يهمك الفرق.
 
 ## حدود معروفة
 
 1. في SQLite لا تفصل الحروف المفردة و ف ب ك ل إلا إذا بقي بعدها أربعة أحرف أو أكثر، فلا يجد `مصر` كلمة «بمصر». أما الأمر `yusr` فيبحث داخل الكلمات.
 2. لا يبحث بالجذر أو الجمع، فلا يجد `كتاب` كلمة «كتب».
+3. جرب على لينكس فقط حتى الآن.
+
+يعتمد يُسر على [nass](https://github.com/samt-qa/nass) في توحيد الحروف.
 
 </div>
 
-# Yusr
+<br>
 
-Search that finds Arabic however it was written: `احمد` finds "أَحْمَد", `المكتبه` finds "المكتبة", and `2004` finds "٢٠٠٤". Yusr never changes your text. It is new, and tested only on Linux.
+<div align="center" dir="rtl">
 
-**Terminal:** `cargo install --git https://github.com/bilarabiya/yusr yusr`, then `yusr احمد notes/`. `yusr --names احمد` searches file names instead. See `yusr --help` for the options.
+جزء من [بالعربية](https://github.com/bilarabiya) · رخصة MIT
 
-**SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
-
-In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "للمكتبة", and the other way round. Letters that belong to the word stay: `طاقة` does not find "بطاقة". Strict mode separates nothing.
-
-**Browser:** an extension for Chrome and Firefox adds a small find bar, opened with its button or Alt+Shift+F. It sees a page only when opened there, keeps nothing and sends nothing. It is not in the stores yet: run `pnpm install && pnpm build` in `extension` (this needs the `wasm32-unknown-unknown` Rust target), then load `extension/dist` as an unpacked or temporary extension. It does not search frames, PDF files or text fields.
-
-**Neovim:** `{ "bilarabiya/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`. With Telescope, `:Telescope yusr` searches the whole project. It needs the `yusr` command above and Neovim 0.11 or newer. `:Telescope yusr files` is `find_files` with the same rules for names, and does not need the command.
-
-**Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
-
-Built on [nass](https://github.com/samt-qa/nass) for Arabic normalization. MIT license.
+</div>
