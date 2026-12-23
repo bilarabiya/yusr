@@ -13,7 +13,7 @@
 </div>
 
 ```sh
-cargo install --path crates/cli
+cargo install --git https://github.com/saeeedhany/yusr yusr
 yusr احمد notes/
 ```
 
@@ -36,6 +36,8 @@ notes/a.txt:3:ذهب أَحْمَد إلى المكتبة
 </div>
 
 ```sh
+git clone https://github.com/saeeedhany/yusr
+cd yusr
 cargo build --release -p yusr-sqlite
 sqlite3 notes.db
 ```
@@ -89,7 +91,7 @@ INSERT INTO notes_new (rowid, body) SELECT rowid, body FROM notes;
 
 Search that finds Arabic however it was written: `احمد` finds "أَحْمَد", `المكتبه` finds "المكتبة", and `2004` finds "٢٠٠٤". Yusr never changes your text. It is new, and tested only on Linux.
 
-**Terminal:** `cargo install --path crates/cli`, then `yusr احمد notes/`. See `yusr --help` for the options.
+**Terminal:** `cargo install --git https://github.com/saeeedhany/yusr yusr`, then `yusr احمد notes/`. See `yusr --help` for the options.
 
 **SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
 
