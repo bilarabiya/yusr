@@ -1,0 +1,14 @@
+{
+  "name": { "message": "يُسر: البحث في الصفحة بالعربية" },
+  "description": { "message": "ابحث في الصفحة وجد الكلمة العربية كيفما كتبت: بالتشكيل أو بدونه، وبالهمزة أو بدونها." },
+  "open": { "message": "ابحث في الصفحة" },
+  "words": { "message": "ابحث في الصفحة" },
+  "count": { "message": "$1 من $2" },
+  "none": { "message": "لا نتائج" },
+  "whole": { "message": "كلمة كاملة" },
+  "strict": { "message": "مطابقة الحروف" },
+  "previous": { "message": "السابق" },
+  "next": { "message": "التالي" },
+  "close": { "message": "إغلاق" },
+  "failed": { "message": "تعذر البحث" }
+}

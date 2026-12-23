@@ -1,0 +1,14 @@
+{
+  "name": { "message": "Yusr: find Arabic in page" },
+  "description": { "message": "Find in page that finds Arabic however it was written, with or without diacritics and hamza." },
+  "open": { "message": "Find in page" },
+  "words": { "message": "Find in page" },
+  "count": { "message": "$1 of $2" },
+  "none": { "message": "No results" },
+  "whole": { "message": "Whole word" },
+  "strict": { "message": "Match letters" },
+  "previous": { "message": "Previous" },
+  "next": { "message": "Next" },
+  "close": { "message": "Close" },
+  "failed": { "message": "Search failed" }
+}

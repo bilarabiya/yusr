@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "description": "__MSG_description__",
+  "version": "0.1.0",
+  "default_locale": "ar",
+  "permissions": ["activeTab", "scripting"],
+  "icons": { "48": "icon48.png", "128": "icon128.png" },
+  "action": { "default_title": "__MSG_open__", "default_icon": { "48": "icon48.png" } },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+F" } } },
+  "background": { "service_worker": "background.js", "scripts": ["background.js"] },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
+  "minimum_chrome_version": "121",
+  "browser_specific_settings": {
+    "gecko": { "id": "yusr@saeeedhany.github.io", "strict_min_version": "140.0", "data_collection_permissions": { "required": ["none"] } }
+  }
+}

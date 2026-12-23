@@ -70,6 +70,26 @@ INSERT INTO notes_new (rowid, body) SELECT rowid, body FROM notes;
 
 حمل الإضافة في كل اتصال يستعمل الجدول، وإلا فلن يعرف SQLite المحلل.
 
+## البحث في صفحات المتصفح
+
+إضافة لكروم وفايرفوكس تفتح شريط بحث صغيرا في الصفحة، بزرها أو بالاختصار Alt+Shift+F. لا ترى الإضافة صفحة إلا حين تفتح الشريط فيها، ولا تحفظ شيئا ولا ترسل شيئا.
+
+لم تنشر في متاجر الإضافات بعد. لبنائها تحتاج Node و pnpm وهدف `wasm32-unknown-unknown` للغة Rust:
+
+</div>
+
+```sh
+cd extension
+pnpm install
+pnpm build
+```
+
+<div dir="rtl">
+
+في كروم افتح `chrome://extensions` وفعل وضع المطور ثم حمل المجلد `extension/dist`. وفي فايرفوكس افتح `about:debugging#/runtime/this-firefox` واختر الملف `extension/dist/manifest.json`، ويبقى حتى تغلق المتصفح.
+
+لا تبحث الإضافة في الإطارات داخل الصفحة ولا ملفات PDF ولا حقول الكتابة.
+
 ## ما يعده يُسر متساويا
 
 1. الحروف مع التشكيل أو التطويل وبدونهما.
@@ -96,6 +116,8 @@ Search that finds Arabic however it was written: `احمد` finds "أَحْمَ�
 **SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
 
 In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "للمكتبة", and the other way round. Letters that belong to the word stay: `طاقة` does not find "بطاقة". Strict mode separates nothing.
+
+**Browser:** an extension for Chrome and Firefox adds a small find bar, opened with its button or Alt+Shift+F. It sees a page only when opened there, keeps nothing and sends nothing. It is not in the stores yet: run `pnpm install && pnpm build` in `extension` (this needs the `wasm32-unknown-unknown` Rust target), then load `extension/dist` as an unpacked or temporary extension. It does not search frames, PDF files or text fields.
 
 **Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
 

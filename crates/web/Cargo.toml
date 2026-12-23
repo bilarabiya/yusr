@@ -1,0 +1,15 @@
+[package]
+name = "yusr-web"
+description = "Yusr matching for browsers"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+yusr-core = { path = "../core" }
+
+[lints.clippy]
+missing_safety_doc = "allow"

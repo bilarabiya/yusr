@@ -1,0 +1,13 @@
+{
+  "name": "yusr-extension",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test test/"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
