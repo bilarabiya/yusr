@@ -3,7 +3,11 @@ use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::ptr;
 
 use libsqlite3_sys as ffi;
-use yusr_core::{fold, words, Mode};
+use yusr_core::{attached, fold, words, Drop, Mode};
+
+const QUERY: c_int = 0x1;
+const PREFIX: c_int = 0x2;
+const SAME_PLACE: c_int = 0x1;
 
 type TokenFn = unsafe extern "C" fn(*mut c_void, c_int, *const c_char, c_int, c_int, c_int) -> c_int;
 
@@ -61,14 +65,30 @@ fn valid(bytes: Vec<u8>) -> String {
     })
 }
 
-unsafe extern "C" fn tokenize(mode: *mut Mode, ctx: *mut c_void, _: c_int, at: *const c_char, len: c_int, token: Option<TokenFn>) -> c_int {
+unsafe extern "C" fn tokenize(
+    mode: *mut Mode,
+    ctx: *mut c_void,
+    flags: c_int,
+    at: *const c_char,
+    len: c_int,
+    token: Option<TokenFn>,
+) -> c_int {
     guard(|| {
         let Some(token) = token else { return ffi::SQLITE_ERROR };
         let text = valid(text_of(at, len));
+        let drop = match flags {
+            _ if *mode == Mode::Strict || flags & PREFIX != 0 => None,
+            _ if flags & QUERY != 0 => Some(Drop::Article),
+            _ => Some(Drop::All),
+        };
         let mut answer = ffi::SQLITE_OK;
         words(&text, *mode, |word, place| {
-            answer = token(ctx, 0, word.as_ptr().cast(), word.len() as c_int, place.start as c_int, place.end as c_int);
-            answer == ffi::SQLITE_OK
+            let mut send = |w: &str, same: c_int| {
+                answer = token(ctx, same, w.as_ptr().cast(), w.len() as c_int, place.start as c_int, place.end as c_int);
+                answer == ffi::SQLITE_OK
+            };
+            let rest = drop.map_or(Vec::new(), |d| attached(word, &text[place.clone()], d));
+            send(word, 0) && rest.into_iter().all(|w| send(w, SAME_PLACE))
         });
         answer
     })

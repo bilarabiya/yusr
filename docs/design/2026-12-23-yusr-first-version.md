@@ -107,3 +107,14 @@ SELECT highlight(notes, 0, '[', ']') FROM notes WHERE notes MATCH 'احمد';
 3. The MIT license, unlike Atlal's AGPL, so any app can include it.
 4. The README and guide are written in Arabic first, then English.
 5. Forgiving is the default, because people rarely type hamza and diacritics when searching.
+
+## Added later: attached letters in SQLite
+
+Built on 2026-12-23, after the first version. It replaces the known limit in the SQLite section above.
+
+1. A document word is stored as written, and also without its article (ال, وال, بال, كال, فال, لل and similar) or its attached letter (و ف ب ك ل). Both share one position, so phrases and `highlight()` still work.
+2. A search word only loses its article. A search ending in `*` is used as typed.
+3. After a bare ال or لل at least two letters must remain, after وال, بال and the like three, and after a single letter four.
+4. A word that begins with a written hamza, such as "ألعاب", has no article.
+5. Exceptions are lists in `crates/core/src/attached.rs`, chosen from a count of 144,008 words on archived Arabic pages.
+6. Checked on 20,396 lines of the same pages with 18 searches: no earlier match was lost, "لغة" went from 46 lines to 127, "طاقة" does not match "بطاقة", and "له" does not match "الله". The full text table grew from 3.9 to 4.4 MB.

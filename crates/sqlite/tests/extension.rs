@@ -88,3 +88,20 @@ fn survives_empty_and_damaged_text() {
     );
     assert_eq!(ok(&format!("{s} INSERT INTO d(d) VALUES ('integrity-check'); SELECT count(*) FROM d;")), "5");
 }
+
+#[test]
+fn finds_words_with_attached_letters() {
+    let table = "CREATE VIRTUAL TABLE p USING fts5(b, tokenize='yusr');
+    INSERT INTO p VALUES ('في الْمَكْتَبَةِ الكبيرة'), ('مكتبة'), ('وبالمكتبة'), ('للمكتبة'), ('مجتمع ومكتبات'), ('بطاقة'), ('الله');";
+    let q = |w: &str| ok(&format!("{table} SELECT group_concat(rowid) FROM p WHERE p MATCH '{w}';"));
+    for w in ["مكتبة", "المكتبة", "بالمكتبة"] {
+        assert_eq!(q(w), "1,2,3,4", "{w}");
+    }
+    assert_eq!(q("مكتبات"), "5");
+    assert_eq!(q("مكتب*"), "1,2,3,4,5");
+    assert_eq!(q("\"في مكتبة\""), "1");
+    assert_eq!(q("طاقة"), "");
+    assert_eq!(q("له"), "");
+    assert_eq!(ok(&format!("{table} SELECT highlight(p, 0, '[', ']') FROM p WHERE p MATCH 'مكتبة كبيرة';")), "في [الْمَكْتَبَةِ] [الكبيرة]");
+    assert_eq!(ok(&format!("{table} INSERT INTO p(p) VALUES ('integrity-check'); DELETE FROM p WHERE rowid = 1; INSERT INTO p(p) VALUES ('integrity-check'); SELECT count(*) FROM p WHERE p MATCH 'مكتبة';")), "3");
+}

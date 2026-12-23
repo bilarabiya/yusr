@@ -62,6 +62,10 @@ INSERT INTO notes_new (rowid, body) SELECT rowid, body FROM notes;
 
 <div dir="rtl">
 
+يجد البحث عن `مكتبة` الكلمات «المكتبة» و«بالمكتبة» و«للمكتبة» أيضا، والعكس صحيح. ويجد `مجتمع` كلمة «ومجتمع». ولا تفصل الحروف التي هي من أصل الكلمة، فلا يجد `طاقة` كلمة «بطاقة»، ولا يجد `له` كلمة «الله». ومع `strict` لا يفصل شيء.
+
+إن وجدت كلمة فصلت خطأ فأضفها إلى `tests/words/attached.tsv` وأرسلها.
+
 حمل الإضافة في كل اتصال يستعمل الجدول، وإلا فلن يعرف SQLite المحلل.
 
 ## ما يعده يُسر متساويا
@@ -76,7 +80,7 @@ INSERT INTO notes_new (rowid, body) SELECT rowid, body FROM notes;
 
 ## حدود معروفة
 
-1. في SQLite تقارن الكلمات كاملة، فلا يجد `مكتبة` كلمة «المكتبة». أما الأمر `yusr` فيبحث داخل الكلمات.
+1. في SQLite لا تفصل الحروف المفردة و ف ب ك ل إلا إذا بقي بعدها أربعة أحرف أو أكثر، فلا يجد `مصر` كلمة «بمصر». أما الأمر `yusr` فيبحث داخل الكلمات.
 2. لا يبحث بالجذر أو الجمع، فلا يجد `كتاب` كلمة «كتب».
 
 </div>
@@ -89,6 +93,8 @@ Search that finds Arabic however it was written: `احمد` finds "أَحْمَ�
 
 **SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
 
-**Limits:** SQLite compares whole words, so `مكتبة` does not find "المكتبة" there. There is no matching by root or plural.
+In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "للمكتبة", and the other way round. Letters that belong to the word stay: `طاقة` does not find "بطاقة". Strict mode separates nothing.
+
+**Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
 
 Built on [nass](https://github.com/samt-qa/nass) for Arabic normalization. MIT license.

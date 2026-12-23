@@ -1,7 +1,11 @@
+mod attached;
+
 use std::ops::Range;
 
 use nass::{normalize_with_map, Level, Options};
 use unicode_normalization::char::{decompose_canonical, is_combining_mark};
+
+pub use attached::{attached, Drop};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Mode {
