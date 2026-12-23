@@ -13,7 +13,7 @@
 </div>
 
 ```sh
-cargo install --git https://github.com/saeeedhany/yusr yusr
+cargo install --git https://github.com/bilarabiya/yusr yusr
 yusr احمد notes/
 ```
 
@@ -37,7 +37,7 @@ notes/a.txt:3:ذهب أَحْمَد إلى المكتبة
 </div>
 
 ```sh
-git clone https://github.com/saeeedhany/yusr
+git clone https://github.com/bilarabiya/yusr
 cd yusr
 cargo build --release -p yusr-sqlite
 sqlite3 notes.db
@@ -98,7 +98,7 @@ pnpm build
 </div>
 
 ```lua
-{ "saeeedhany/yusr", lazy = false }
+{ "bilarabiya/yusr", lazy = false }
 ```
 
 <div dir="rtl">
@@ -141,7 +141,7 @@ vim.keymap.set("n", "<C-p>", "<cmd>Telescope yusr files<cr>")
 
 Search that finds Arabic however it was written: `احمد` finds "أَحْمَد", `المكتبه` finds "المكتبة", and `2004` finds "٢٠٠٤". Yusr never changes your text. It is new, and tested only on Linux.
 
-**Terminal:** `cargo install --git https://github.com/saeeedhany/yusr yusr`, then `yusr احمد notes/`. `yusr --names احمد` searches file names instead. See `yusr --help` for the options.
+**Terminal:** `cargo install --git https://github.com/bilarabiya/yusr yusr`, then `yusr احمد notes/`. `yusr --names احمد` searches file names instead. See `yusr --help` for the options.
 
 **SQLite:** `cargo build --release -p yusr-sqlite`, load `target/release/libyusr`, and create FTS5 tables with `tokenize = 'yusr'`, or `'yusr strict'` to keep letters apart. `yusr_normalize(text)` works on ordinary columns. Load the extension in every connection that uses such a table. An existing table must be created again to use the new tokenizer.
 
@@ -149,7 +149,7 @@ In SQLite, `مكتبة` also finds "المكتبة", "بالمكتبة" and "ل�
 
 **Browser:** an extension for Chrome and Firefox adds a small find bar, opened with its button or Alt+Shift+F. It sees a page only when opened there, keeps nothing and sends nothing. It is not in the stores yet: run `pnpm install && pnpm build` in `extension` (this needs the `wasm32-unknown-unknown` Rust target), then load `extension/dist` as an unpacked or temporary extension. It does not search frames, PDF files or text fields.
 
-**Neovim:** `{ "saeeedhany/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`. With Telescope, `:Telescope yusr` searches the whole project. It needs the `yusr` command above and Neovim 0.11 or newer. `:Telescope yusr files` is `find_files` with the same rules for names, and does not need the command.
+**Neovim:** `{ "bilarabiya/yusr", lazy = false }` with lazy.nvim, nothing to build. Search with `/` or `?` as usual: `n`, `N`, highlighting and `:%s//` keep working, and Latin searches are untouched. `:Yusr strict` keeps letters apart, `:Yusr off` stops it. The plugin turns `arabicshape` off, because with it on Neovim confuses "سلام" with "سلم" when searching. If your terminal does not join Arabic letters itself, they will look separate. A word typed directly in `:s/word/` is not covered: search first, then use `:%s//`. With Telescope, `:Telescope yusr` searches the whole project. It needs the `yusr` command above and Neovim 0.11 or newer. `:Telescope yusr files` is `find_files` with the same rules for names, and does not need the command.
 
 **Limits:** in SQLite the single letters و ف ب ك ل are only separated when at least four letters remain, so `مصر` does not find "بمصر" there. There is no matching by root or plural.
 
