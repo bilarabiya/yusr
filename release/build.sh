@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-version=0.1.0
+version=0.1.1
 export CARGO_HOME=/tmp/cargo CARGO_TARGET_DIR=/tmp/target SOURCE_DATE_EPOCH=1767225600
 export RUSTFLAGS="-C target-feature=+crt-static --remap-path-prefix=/tmp/cargo=cargo --remap-path-prefix=/src=yusr"
 target=x86_64-unknown-linux-gnu

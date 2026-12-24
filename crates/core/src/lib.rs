@@ -1,4 +1,5 @@
 mod attached;
+mod filter;
 
 use std::ops::Range;
 
@@ -138,6 +139,10 @@ pub struct Query {
 impl Query {
     pub fn new(words: &str, mode: Mode, whole_word: bool) -> Self {
         Query { exact: words.to_string(), key: fold(words, mode), mode, whole_word }
+    }
+
+    pub fn pattern(&self) -> Option<String> {
+        filter::pattern(&self.key, self.mode)
     }
 
     pub fn find(&self, text: &str) -> Vec<Range<usize>> {

@@ -421,6 +421,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "regex"
+version = "1.13.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+dependencies = [
+ "aho-corasick",
+ "memchr",
+ "regex-automata",
+ "regex-syntax",
+]
+
+[[package]]
 name = "regex-automata"
 version = "0.4.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -688,27 +700,30 @@ dependencies = [
 
 [[package]]
 name = "yusr"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "encoding_rs",
  "ignore",
  "lexopt",
+ "memchr",
+ "regex",
  "serde_json",
  "yusr-core",
 ]
 
 [[package]]
 name = "yusr-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "nass",
  "proptest",
+ "regex",
  "unicode-normalization",
 ]
 
 [[package]]
 name = "yusr-sqlite"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "libsqlite3-sys",
  "yusr-core",
@@ -716,7 +731,7 @@ dependencies = [
 
 [[package]]
 name = "yusr-web"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "yusr-core",
 ]

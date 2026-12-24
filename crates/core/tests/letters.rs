@@ -83,3 +83,41 @@ fn every_program_uses_the_same_letters() {
         assert!(std::fs::read_to_string(&path).unwrap_or_default() == want, "run YUSR_WRITE=1 cargo test -p yusr-core --test letters");
     }
 }
+
+fn ranges(chars: &[char]) -> String {
+    let mut found: Vec<(u32, u32)> = Vec::new();
+    for c in chars.iter().map(|c| *c as u32) {
+        match found.last_mut() {
+            Some(last) if last.1 + 1 == c => last.1 = c,
+            _ => found.push((c, c)),
+        }
+    }
+    format!("&{found:?}")
+}
+
+fn filter(mode: Mode) -> String {
+    let (mut gone, mut several, mut same) = (Vec::new(), Vec::new(), Vec::new());
+    for c in '\0'..=char::MAX {
+        let folded = fold(&format!("ب{c}ب"), mode);
+        let middle = folded.strip_prefix('ب').and_then(|f| f.strip_suffix('ب')).unwrap();
+        let mut letters = middle.chars();
+        match (letters.next(), letters.next()) {
+            (None, _) => gone.push(c),
+            (Some(to), None) if to != c && to != ' ' => same.push((c as u32, to as u32)),
+            (Some(_), None) => {}
+            _ => several.push(c),
+        }
+    }
+    format!("Table {{\n    gone: {},\n    several: {},\n    same: &{same:?},\n}}", ranges(&gone), ranges(&several))
+}
+
+#[test]
+fn the_quick_filter_uses_the_same_letters() {
+    let path = format!("{ROOT}crates/core/src/table.inc");
+    let table = |name, mode| format!("static {name}: Table = {};\n", filter(mode));
+    let want = table("FORGIVING", Mode::Forgiving) + &table("STRICT", Mode::Strict);
+    if std::env::var_os("YUSR_WRITE").is_some() {
+        std::fs::write(&path, &want).unwrap();
+    }
+    assert!(std::fs::read_to_string(&path).unwrap_or_default() == want, "run YUSR_WRITE=1 cargo test -p yusr-core --test letters");
+}
