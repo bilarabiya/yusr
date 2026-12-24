@@ -61,7 +61,7 @@ same(yusr.pattern("hello \\d\\{2}"), "hello \\d\\{2}", "Latin is left alone")
 same(yusr.pattern(""), "", "nothing typed")
 
 local function press(keys)
-  vim.api.nvim_feedkeys(vim.keycode(keys), "mtx", false)
+  vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, true, true), "mtx", false)
   vim.wait(20)
 end
 

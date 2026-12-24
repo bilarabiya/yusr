@@ -23,11 +23,23 @@
 
 ## في الطرفية
 
+أسهل طريق على لينكس هو [ضبط](https://github.com/bilarabiya/dabt). يضيف الأمر `yusr` جاهزا، ومعه إضافة Neovim إن كان عندك:
+
+</div>
+
+```sh
+dabt add search
+yusr احمد notes/
+```
+
+<div dir="rtl">
+
+النسخة الجاهزة في [صفحة الإصدارات](https://github.com/bilarabiya/yusr/releases)، لأجهزة إنتل و AMD ذات 64 بت، وتعمل على أي توزيعة. ويبنيها الملف `release/build.sh`. ولبنائها بنفسك تحتاج إلى Rust:
+
 </div>
 
 ```sh
 cargo install --git https://github.com/bilarabiya/yusr yusr
-yusr احمد notes/
 ```
 
 <div dir="rtl">
@@ -102,7 +114,7 @@ pnpm build
 
 ## في Neovim
 
-ابحث بـ `/` أو `?` كعادتك، فيجد `احمد` كلمة «أَحْمَد». وتعمل `n` و `N` والتلوين و <code dir="ltr">:%s//</code> كما هي، ولا يتغير البحث باللاتينية. لا تحتاج الإضافة إلى بناء شيء. مع lazy.nvim:
+ابحث بـ `/` أو `?` كعادتك، فيجد `احمد` كلمة «أَحْمَد». وتعمل `n` و `N` والتلوين و <code dir="ltr">:%s//</code> كما هي، ولا يتغير البحث باللاتينية. لا تحتاج الإضافة إلى بناء شيء، وتحتاج إلى Neovim 0.9 أو أحدث. مع lazy.nvim:
 
 </div>
 
