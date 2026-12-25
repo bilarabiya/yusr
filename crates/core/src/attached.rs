@@ -1,3 +1,6 @@
+use std::collections::HashSet;
+use std::sync::LazyLock;
+
 use crate::{fold, Mode};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -8,80 +11,13 @@ pub enum Drop {
 
 const NOT_AFTER_ARTICLE: [&str; 6] = ["له", "ذي", "تي", "لي", "ان", "ذين"];
 
-const OWN_LETTER: [&str; 60] = [
-    "وسايل",
-    "وحدها",
-    "وحدهم",
-    "واحدا",
-    "وصفات",
-    "وصلات",
-    "وزاره",
-    "وجهات",
-    "وكاله",
-    "وفاتها",
-    "فقرات",
-    "فواصل",
-    "فعاليه",
-    "فعاليات",
-    "فضايح",
-    "فصيحه",
-    "فطاير",
-    "بطاقه",
-    "بطاقات",
-    "بطاقتك",
-    "بلديه",
-    "بلديات",
-    "بريدي",
-    "بريدك",
-    "برهان",
-    "بابها",
-    "بعضها",
-    "بعضهم",
-    "بدايه",
-    "بحيره",
-    "بنايه",
-    "بعيدا",
-    "بعيده",
-    "بشاره",
-    "بساطه",
-    "لينكس",
-    "لماذا",
-    "لدينا",
-    "لديها",
-    "لديهم",
-    "لطيفه",
-    "ليالي",
-    "لسانه",
-    "لبنان",
-    "لبناني",
-    "كاملا",
-    "كامله",
-    "كتابه",
-    "كتابات",
-    "كلامه",
-    "كلامها",
-    "كميات",
-    "كفاره",
-    "كراسي",
-    "كبيره",
-    "كبيرا",
-    "كثيره",
-    "كثيرون",
-    "كيفيه",
-    "كواليس",
-];
-
 const SHORTEST_AFTER_LETTER: usize = 4;
 
-const SHORT_WORDS: [&str; 116] = [
-    "مصر", "قطر", "غزه", "دبي", "لغه", "عام", "عمل", "اسم", "شرح", "نشر", "عرض", "فتح", "طرق", "قسم", "دور", "صحه", "قوه", "وسط", "دول",
-    "سنه", "يوم", "شهر", "نصف", "راس", "ملف", "حزب", "صوت", "نظم", "مقر", "سجن", "طرح", "دفع", "علم", "امن", "حكم", "طلب", "حرب", "ادب",
-    "سعر", "امر", "مدن", "نسخ", "شعب", "رسم", "حفظ", "بيت", "وجه", "فصل", "حذف", "فضل", "شيخ", "رفض", "دين", "ضعف", "جيش", "عرب", "قصه",
-    "عضو", "سفر", "نوع", "سوق", "شخص", "حدث", "حفل", "حجم", "طول", "حلم", "قصر", "فرق", "شكر", "روح", "ورق", "فرح", "طفل", "بنك", "نقل",
-    "ربط", "دعم", "جمع", "هدف", "منع", "عدد", "رفع", "فوز", "لقب", "كسر", "كاس", "قتل", "خير", "خلق", "كتب", "صور", "خبر", "نقد", "شعر",
-    "بحث", "درس", "قلب", "موت", "بحر", "نهر", "جبل", "ارض", "بلد", "ملك", "عهد", "عصر", "وقت", "زمن", "وطن", "حزن", "نور", "نار", "لعب",
-    "جزء", "شكل",
-];
+type Words = LazyLock<HashSet<&'static str>>;
+
+static WHOLE: Words = LazyLock::new(|| include_str!("words/whole.txt").lines().collect());
+static SHORT: Words = LazyLock::new(|| include_str!("words/short.txt").lines().collect());
+static JOINED: Words = LazyLock::new(|| include_str!("words/joined.txt").lines().collect());
 
 fn after_article<'a>(word: &'a str, letters: &[char]) -> Vec<&'a str> {
     let joined = word
@@ -109,10 +45,9 @@ fn after_article<'a>(word: &'a str, letters: &[char]) -> Vec<&'a str> {
 }
 
 fn after_letter<'a>(word: &'a str, letters: &[char]) -> Option<&'a str> {
-    if OWN_LETTER.contains(&word) || !word.starts_with(letters) {
-        return None;
-    }
-    word.strip_prefix(letters).filter(|r| r.chars().count() >= SHORTEST_AFTER_LETTER || SHORT_WORDS.contains(r))
+    let rest = word.strip_prefix(letters)?;
+    let known = rest.chars().count() >= SHORTEST_AFTER_LETTER || SHORT.contains(rest) || JOINED.contains(word);
+    (known && !WHOLE.contains(word)).then_some(rest)
 }
 
 pub fn attached<'a>(word: &'a str, source: &str, drop: Drop) -> Vec<&'a str> {
@@ -120,11 +55,12 @@ pub fn attached<'a>(word: &'a str, source: &str, drop: Drop) -> Vec<&'a str> {
         return Vec::new();
     }
     let letters: Vec<char> = fold(source, Mode::Strict).chars().take(3).collect();
-    let mut out = after_article(word, &letters);
+    let mut out = if WHOLE.contains(word) { Vec::new() } else { after_article(word, &letters) };
     if drop == Drop::Article || !out.is_empty() {
         return out;
     }
-    if let Some(rest) = after_letter(word, &['و', 'ف', 'ب', 'ك', 'ل']) {
+    let apart = matches!(letters[..], ['و', 'أ' | 'إ', _]);
+    if let Some(rest) = word.strip_prefix('و').filter(|_| apart).or_else(|| after_letter(word, &['و', 'ف', 'ب', 'ك', 'ل'])) {
         out.push(rest);
         if word.starts_with(['و', 'ف']) {
             out.extend(after_letter(rest, &['ب', 'ك', 'ل']));

@@ -105,3 +105,15 @@ fn finds_words_with_attached_letters() {
     assert_eq!(ok(&format!("{table} SELECT highlight(p, 0, '[', ']') FROM p WHERE p MATCH 'مكتبة كبيرة';")), "في [الْمَكْتَبَةِ] [الكبيرة]");
     assert_eq!(ok(&format!("{table} INSERT INTO p(p) VALUES ('integrity-check'); DELETE FROM p WHERE rowid = 1; INSERT INTO p(p) VALUES ('integrity-check'); SELECT count(*) FROM p WHERE p MATCH 'مكتبة';")), "3");
 }
+
+#[test]
+fn separates_only_letters_that_are_attached() {
+    let table = "CREATE VIRTUAL TABLE p USING fts5(b, tokenize='yusr');
+    INSERT INTO p VALUES ('وقال لهم'), ('لمدة عام'), ('بسبب المطر'), ('برنامج جديد'), ('سفينة بحرية'), ('وأحد الناس'), ('واحد فقط'), ('ولمدة شهر');";
+    let q = |w: &str| ok(&format!("{table} SELECT group_concat(rowid) FROM p WHERE p MATCH '{w}';"));
+    for (word, rows) in
+        [("قال", "1"), ("مدة", "2,8"), ("لمدة", "2,8"), ("سبب", "3"), ("برنامج", "4"), ("رنامج", ""), ("حرية", ""), ("أحد", "6")]
+    {
+        assert_eq!(q(word), rows, "{word}");
+    }
+}

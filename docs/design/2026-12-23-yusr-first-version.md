@@ -116,5 +116,5 @@ Built on 2026-12-23, after the first version. It replaces the known limit in the
 2. A search word only loses its article. A search ending in `*` is used as typed.
 3. After a bare ال or لل at least two letters must remain, after وال, بال and the like three, and after a single letter four.
 4. A word that begins with a written hamza, such as "ألعاب", has no article.
-5. Exceptions are lists in `crates/core/src/attached.rs`, chosen from a count of 144,008 words on archived Arabic pages.
+5. Which words keep their first letter is decided by the lists in `crates/core/src/words`, made from word counts by `words/make.py`. See `words/SOURCES.md`.
 6. Checked on 20,396 lines of the same pages with 18 searches: no earlier match was lost, "لغة" went from 46 lines to 127, "طاقة" does not match "بطاقة", and "له" does not match "الله". The full text table grew from 3.9 to 4.4 MB.
