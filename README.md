@@ -7,11 +7,13 @@
 
 ### بحث يجد الكلمة العربية كيفما كُتبت
 
+<p align="center" dir="rtl">
 <a href="https://github.com/bilarabiya/yusr/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/version-dark.svg"><img alt="الإصدار" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/version-light.svg"></picture></a>
 <a href="https://github.com/bilarabiya/yusr/actions/workflows/test.yml"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/tests-dark.svg"><img alt="الاختبارات" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/tests-light.svg"></picture></a>
 <a href="https://github.com/bilarabiya/yusr/blob/master/LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/license-dark.svg"><img alt="الرخصة" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/license-light.svg"></picture></a>
 <a href="https://aur.archlinux.org/packages/yusr-git"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/aur-dark.svg"><img alt="AUR" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/aur-light.svg"></picture></a>
 <a href="https://bilarabiya.github.io/projects/yusr/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/page-dark.svg"><img alt="الشرح في الموقع" src="https://raw.githubusercontent.com/bilarabiya/.github/main/badges/yusr/page-light.svg"></picture></a>
+</p>
 
 [الطرفية](#في-الطرفية) · [SQLite](#في-sqlite) · [المتصفح](#في-المتصفح) · [Neovim](#في-neovim)
 
